@@ -1,0 +1,10 @@
+DirectionalLight3D
+CSGPolygon3D
+WorldEnvironment
+AnimationTree
+AnimationPlayer
+CollisionShape3D
+CharacterBody3D
+Camera3D
+CSGBox3D
+CSGCombiner3D

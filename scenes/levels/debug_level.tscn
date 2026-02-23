@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cp2bl5283dlrm"]
+
+[ext_resource type="PackedScene" uid="uid://dmi45xewm3ygk" path="res://scenes/players/barbarian_player.tscn" id="1_hkwi7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hkwi7"]
+sky_energy_multiplier = 2.1
+
+[sub_resource type="Sky" id="Sky_r04o2"]
+sky_material = SubResource("ProceduralSkyMaterial_hkwi7")
+
+[sub_resource type="Environment" id="Environment_7o5vt"]
+background_mode = 2
+sky = SubResource("Sky_r04o2")
+
+[node name="debug_level" type="Node3D" unique_id=1473577715]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2102266983]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=471871876]
+size = Vector3(30, 1, 30)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="CSGCombiner3D" unique_id=219915442]
+transform = Transform3D(2.54, 0, 0, 0, 2.54, 0, 0, 0, 2.54, -4.9943485, 0.16416931, 5.423049)
+polygon = PackedVector2Array(-2.41, 0, 0, 1, 1, 1, 1, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=1835082398 instance=ExtResource("1_hkwi7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7156992, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=878517346]
+environment = SubResource("Environment_7o5vt")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=254590038]
+transform = Transform3D(0.99958646, -0.015933933, 0.02393908, -0.0074428795, 0.6607442, 0.7505743, -0.027777208, -0.7504419, 0.6603523, 0.12908699, 8.272222, 15.484411)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1590596934]
+transform = Transform3D(0.70710677, 0.6830127, 0.18301275, 0.18301271, -0.42677674, 0.8856455, 0.6830127, -0.5927522, -0.4267767, 0, 8, 19)
+shadow_enabled = true
